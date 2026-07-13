@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global font */
+* {
+  font-family: "Outfit", sans-serif;
+}
+
+/* Smooth scrolling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* === Glassmorphism Utility Styles === */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 40px rgba(31, 38, 135, 0.2);
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+/* Dark mode glass card */
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(20, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Smooth gradient overlay */
+.glass-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 248, 255, 0.8) 0%,
+    rgba(220, 230, 255, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dark mode overlay */
+@media (prefers-color-scheme: dark) {
+  .glass-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 15, 25, 0.8) 0%,
+      rgba(35, 40, 55, 0.9) 100%
+    );
+  }
+}
+
+/* Smooth transitions for theme change */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Base light/dark colors */
+:root {
+  --bg-light: #f9fafb;
+  --text-light: #111827;
+  --bg-dark: #111827;
+  --text-dark: #f9fafb;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+
+.input-premium {
+  @apply border border-gray-300 rounded-xl px-3 py-2 w-full 
+         bg-white shadow-sm focus:ring-2 focus:ring-blue-400 outline-none;
+}
+
+.btn-premium {
+  @apply flex items-center gap-2 text-white font-medium
+         px-4 py-2 rounded-xl shadow hover:shadow-md transition;
+}
+
+.premium-input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-xl bg-white shadow-sm 
+         focus:ring-2 focus:ring-blue-400 outline-none transition;
+}
+
+.premium-editor {
+  @apply rounded-xl shadow-sm;
+}
